@@ -4,6 +4,15 @@ All notable changes to the Bunkr popup blocker. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
+### Fixed
+
+- Tampermonkey warnings in the header:
+  - The regex `@include` (flagged as a performance issue, because Tampermonkey has to inject into every site and filter afterwards) is replaced by `@match` lines for the known Bunkr domains (`*.bunkr.cr`, `.si`, `.su`, `.ru`, `.la`, `.io`, `.ph`, `.red`, `.site`, `.fi`, `.ws`, `.is`, `.ac`, `.ax`, `.black`, `.media`, `*.bunkrr.su`, `.ru`).
+  - `@inject-into page` (Violentmonkey-only, flagged as invalid) is replaced by Tampermonkey's `@sandbox JavaScript`. Violentmonkey still runs the script in the page, because it uses `@grant none`.
+- Tampermonkey's linter warning "Expected { after 'for-of'": the nested loop in the MutationObserver now has braces (no behaviour change).
+
 ## [0.1.0] - 2026-12-08
 
 First release.

@@ -1,13 +1,29 @@
 // ==UserScript==
 // @name         Bunkr popup / overlay blocker
 // @namespace    bunkr-popup-blocker
-// @version      0.1.0
+// @version      0.1.1
 // @description  Blocks click-popunders, invisible click overlays and third-party ad scripts on Bunkr pages.
-// @match        *://bunkr.cr/*
-// @include      /^https?:\/\/([a-z0-9-]+\.)*bunkrr?\.[a-z]+\//
+// @match        *://*.bunkr.cr/*
+// @match        *://*.bunkr.si/*
+// @match        *://*.bunkr.su/*
+// @match        *://*.bunkr.ru/*
+// @match        *://*.bunkr.la/*
+// @match        *://*.bunkr.io/*
+// @match        *://*.bunkr.ph/*
+// @match        *://*.bunkr.red/*
+// @match        *://*.bunkr.site/*
+// @match        *://*.bunkr.fi/*
+// @match        *://*.bunkr.ws/*
+// @match        *://*.bunkr.is/*
+// @match        *://*.bunkr.ac/*
+// @match        *://*.bunkr.ax/*
+// @match        *://*.bunkr.black/*
+// @match        *://*.bunkr.media/*
+// @match        *://*.bunkrr.su/*
+// @match        *://*.bunkrr.ru/*
 // @run-at       document-start
 // @grant        none
-// @inject-into  page
+// @sandbox      JavaScript
 // @homepageURL  https://github.com/chancsy/bunkr-popup-blocker
 // @updateURL    https://raw.githubusercontent.com/chancsy/bunkr-popup-blocker/main/bunkr-popup-blocker.user.js
 // @downloadURL  https://raw.githubusercontent.com/chancsy/bunkr-popup-blocker/main/bunkr-popup-blocker.user.js
@@ -112,11 +128,13 @@
 
   // Parser-inserted scripts and overlays: catch them as they are added.
   new MutationObserver((muts) => {
-    for (const m of muts) for (const n of m.addedNodes) {
-      if (n.nodeType !== 1) continue;
-      if (n.tagName === 'SCRIPT') checkScript(n);
-      else if (isOverlay(n)) { n.remove(); console.debug(TAG, 'overlay removed'); }
-      else if (n.querySelectorAll) n.querySelectorAll('script').forEach(checkScript);
+    for (const m of muts) {
+      for (const n of m.addedNodes) {
+        if (n.nodeType !== 1) continue;
+        if (n.tagName === 'SCRIPT') checkScript(n);
+        else if (isOverlay(n)) { n.remove(); console.debug(TAG, 'overlay removed'); }
+        else if (n.querySelectorAll) n.querySelectorAll('script').forEach(checkScript);
+      }
     }
   }).observe(document, { childList: true, subtree: true });
 

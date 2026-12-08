@@ -6,7 +6,7 @@ This file covers what the script does, setup and testing. Release notes are in [
 
 ## What it does
 
-On Bunkr file and album pages (`bunkr.cr`, and other `bunkr.*` / `bunkrr.*` domains):
+On Bunkr file and album pages (`bunkr.cr` and the other Bunkr domains listed as `@match` lines in the script header):
 
 - **No click popups.** Without the script, the first click anywhere on a page opens an ad tab, and later clicks open more after a cooldown. With it, clicks do what you clicked on and nothing else.
 - **No invisible overlay on the video.** The ad network places a transparent box over the player to catch your click. The script removes it, so the first click goes to the player.
@@ -23,6 +23,7 @@ With Chrome's console set to show **Verbose** messages, you can see what it bloc
 ### What it doesn't do (yet)
 
 - **Other sites.** It only runs on Bunkr domains. For everything else, use a full blocker such as [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home).
+- **New Bunkr domains.** Bunkr moves between domains. If it moves to one that isn't in the header's `@match` lines, the script doesn't run there: add a line such as `// @match        *://*.bunkr.new/*`. (A wildcard top-level domain isn't possible in `@match`, and a regex `@include` makes Tampermonkey inject into every site.)
 - **New script hosts.** If Bunkr moves its player or media to a new domain that isn't in the allowlist, that script is blocked too and the page may break. See [Limitations](#security-notes--limitations).
 - **Redirects in the current tab.** It blocks new tabs and windows, not an ad that changes the current page's address (none seen on Bunkr so far).
 
@@ -40,7 +41,7 @@ The script runs before any of the page's own scripts (`@run-at document-start`) 
 | Path | What it is |
 |---|---|
 | `bunkr-popup-blocker.user.js` | The userscript |
-| `CHANGELOG.md` | Release notes (current: 0.1.0) |
+| `CHANGELOG.md` | Release notes (current: 0.1.1) |
 
 ## Requirements
 
